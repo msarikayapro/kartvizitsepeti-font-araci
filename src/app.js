@@ -1,4 +1,4 @@
-/*! Kartvizit Sepeti Font Aracı v1.0.0 · MIT Lisansı · kartvizitsepeti.com.tr */
+/*! Kartvizit Sepeti Font Aracı v1.0.1 · MIT Lisansı · kartvizitsepeti.com.tr */
 (function(){
 var A=window.KFA_AYAR||{},K='kfa-v1',WA=A.whatsapp||'905510208951',MAX=A.enFazla||12,FIRMA=A.firma||'Kartvizit Sepeti',ALT=A.altBilgi||'kartvizitsepeti.com.tr · WhatsApp 0 551 020 89 51';
 var GF='https://fonts.googleapis.com/css2?family=',YUK={};
@@ -57,7 +57,7 @@ else if(/kfa-(wa|kop|pdf)/.test(b.className)){if(!S.i.length){alert('Önce en az
 if(b.classList.contains('kfa-wa'))window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(metin()),'_blank');else if(b.classList.contains('kfa-kop'))kopya(b);else pdf()}});
 R.addEventListener('input',function(e){var t=e.target,k=t.getAttribute('data-m');if(k){S.m[k]=t.value;metinGuncelle();kaydet()}else if(t.matches('.kfa-liste textarea')){S.i[+t.getAttribute('data-i')].not=t.value;kaydet()}else if(t.matches('.kfa-ad')){S.ad=t.value;kaydet()}else if(t.matches('.kfa-gnot')){S.not=t.value;kaydet()}else if(t.matches('.kfa-ara')){ara=t.value.trim();grid()}});
 $('.kfa-ad').value=S.ad;$('.kfa-gnot').value=S.not;
-function metin(){var t=['Merhabalar, '+FIRMA+' font aracından seçtiğim fontlar:',''];S.i.forEach(function(o,i){t.push((i+1)+') '+(o.e?'Eşleşme: '+o.ad+' — başlık: '+o.f[0]+', metin: '+o.f[1]:o.f[0]+' ('+KAT[kat(o.f[0])]+')'));if(o.not)t.push('   Not: '+o.not)});t.push('','Önizleme metni: '+m('firma')+' / '+m('isim')+' / '+m('unvan'));if(S.not)t.push('','Genel not: '+S.not);if(S.ad)t.push('','İsim / firma: '+S.ad);return t.join('\n')}
+function metin(){var t=['Merhabalar, '+FIRMA+' font aracından seçtiğim fontlar:',''];S.i.forEach(function(o,i){t.push((i+1)+') '+(o.e?'Eşleşme: '+o.ad+' — başlık: '+o.f[0]+', metin: '+o.f[1]:o.f[0]+' ('+KAT[kat(o.f[0])]+')'));if(o.not)t.push('   Not: '+o.not)});var yz=['firma','isim','unvan'].map(function(x){return(S.m[x]||'').trim()}).filter(Boolean);if(yz.length)t.push('','Kartta yazacak: '+yz.join(' / '));if(S.not)t.push('','Genel not: '+S.not);if(S.ad)t.push('','İsim / firma: '+S.ad);return t.join('\n')}
 function kopya(b){var t=metin(),ok=function(){b.textContent='Kopyalandı ✓';setTimeout(function(){b.textContent='Metni kopyala'},1800)};if(navigator.clipboard)navigator.clipboard.writeText(t).then(ok,function(){eski(t);ok()});else{eski(t);ok()}}
 function eski(t){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove()}
 function pdf(){var fs={};S.i.forEach(function(o){o.f.forEach(function(f){fs[f]=1})});var links=Object.keys(fs).map(function(f){return'<link rel="stylesheet" href="'+url(f,kat(f)).replace(/&/g,'&amp;')+'">'}).join(''),
